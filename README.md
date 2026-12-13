@@ -4,6 +4,10 @@ A city search dashboard that pairs **measured PM2.5** from OpenAQ with **modelle
 
 The project began with a question about Central Asia. **If a city has a monitoring station, can we assume it has recent air quality data?** A global coverage study showed why the dashboard needs to check both station metadata and measurement availability.
 
+![Almaty dashboard with current weather, hourly temperature outlook and nearby PM2.5 sensors](docs/screenshots/almaty.png)
+
+*Almaty, Kazakhstan, 13 December 2026. Weather is modelled at the city centre. The nearest listed PM2.5 sensor is 0.4 km away.*
+
 ## What the data showed
 
 In a [9 December 2026 snapshot](docs/discovery-global/summary.json), the OpenAQ catalogue contained **26,665 stations across 158 countries and territories**. The latest-measurements feed returned 9,969 PM2.5 sensors with a reading in the preceding 48 hours.
@@ -20,6 +24,17 @@ The figures describe a single study. They change as stations join, stop reportin
 Search for **Almaty, Kazakhstan**. The page shows current conditions, a 24-hour weather outlook and a 10-day forecast. Select any day to inspect sunrise, sunset, daylight duration, precipitation, wind and maximum UV index.
 
 In **Air quality**, compare the sensor's distance from the city centre with the age of its latest reading. Open **View measurement table** to inspect the quality flags behind the chart. A city can have a complete weather forecast and no usable air measurements.
+
+![Almaty PM2.5 chart in dark mode showing 23 valid hours, one missing hour and a mean of 57.2 µg/m³](docs/screenshots/air-quality.png)
+
+*The sensor reported 23 of the 24 completed hours in this window. The chart stops at the last available reading, and the mean uses those 23 values.*
+
+<details>
+<summary>View the 10-day forecast and selected-day details</summary>
+
+![Ten daily forecasts for Almaty with highs, lows, precipitation probabilities and UV maxima, followed by daylight and wind details for 13 December](docs/screenshots/forecast.png)
+
+</details>
 
 | Display | Source and interpretation |
 | --- | --- |
