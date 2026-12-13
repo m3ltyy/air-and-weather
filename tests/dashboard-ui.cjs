@@ -102,4 +102,14 @@ console.log('Hourly temperature range, missing data and removed controls passed'
   assert.equal(elements.get('pm').textContent,'0');
   assert.match(elements.get('rows').children[0].children[2].textContent,/constant for 6\+ hours/);
   console.log('Stale cache label, zero readings and point-level quality warnings passed');
+  vm.runInContext(`const sample={hourly_units:{...weatherUnits.hourly},hourly:{
+    time:Array.from({length:24},(_,i)=>(Math.floor(Date.now()/3600000)+i)*3600),
+    temperature_2m:Array(24).fill(0),weather_code:Array(24).fill(0),
+    precipitation_probability:Array(24).fill(null),is_day:Array(24).fill(1)}}`,context);
+  const parseHourly=()=>vm.runInContext("weatherRows(sample,'hourly')",context);
+  assert.equal(parseHourly()[0].temperature_2m,0);
+  vm.runInContext('sample.hourly.time[1]=sample.hourly.time[0]',context);
+  assert.throws(parseHourly,/Invalid time/);
+  vm.runInContext("sample.hourly_units.temperature_2m='°F'",context);
+  assert.throws(parseHourly,/Weather contract/);
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -17,6 +17,54 @@ async function get(path, params = {}) {
   return response.json();
 }
 
+// The public weather endpoint can also be reached from the visitor's network.
+const weatherUnits = {
+  current: {time:'unixtime',interval:'seconds',temperature_2m:'°C',relative_humidity_2m:'%',precipitation:'mm',
+    wind_speed_10m:'m/s',wind_direction_10m:'°',apparent_temperature:'°C',weather_code:'wmo code',surface_pressure:'hPa',cloud_cover:'%',is_day:''},
+  hourly: {time:'unixtime',temperature_2m:'°C',weather_code:'wmo code',precipitation_probability:'%',is_day:''},
+  daily: {time:'iso8601',weather_code:'wmo code',temperature_2m_max:'°C',temperature_2m_min:'°C',
+    precipitation_probability_max:'%',precipitation_sum:'mm',wind_speed_10m_max:'m/s',sunrise:'iso8601',sunset:'iso8601',uv_index_max:'',daylight_duration:'s'}
+};
+
+function weatherRows(body,kind) {
+  const count={current:1,hourly:24,daily:10}[kind], rows=Array.from({length:count},()=>({}));
+  for(const [key,unit] of Object.entries(weatherUnits[kind])) {
+    const values=kind==='current' ? [body.current[key]] : body[kind][key];
+    if(body[kind+'_units'][key]!==unit || !Array.isArray(values) || values.length!==count) throw Error('Weather contract');
+    values.forEach((v,i)=>{
+      if(v===null && !['time','interval'].includes(key)) { rows[i][key]=null; return; }
+      if(unit==='iso8601') {
+        if(typeof v!=='string'|| !Number.isFinite(Date.parse(v))) throw Error('Invalid date');
+      } else if(!Number.isFinite(v) || (unit==='%' && (v<0 || v>100)) ||
+        (['mm','m/s','s'].includes(unit) && v<0) || (unit==='°' && (v<0 || v>360)) ||
+        (key==='is_day' && ![0,1].includes(v)) || (key==='weather_code' && (!Number.isInteger(v)||v<0||v>99)) ||
+        (key==='interval' && (!Number.isInteger(v)||v<=0)) || (key==='surface_pressure' && v<=0) ||
+        (key==='uv_index_max' && v<0) || (key==='daylight_duration' && v>86400)) throw Error('Invalid weather value');
+      rows[i][key]=v;
+    });
+  }
+  rows.forEach((r,i)=>{
+    if(kind==='daily') {
+      if(r.time!==new Date(Date.parse(rows[0].time)+i*86400000).toISOString().slice(0,10) ||
+        (r.temperature_2m_min!=null && r.temperature_2m_max!=null && r.temperature_2m_min>r.temperature_2m_max)) throw Error('Invalid day');
+    } else if(!Number.isInteger(r.time) || (kind==='hourly' && (r.time%3600 || r.time!==rows[0].time+i*3600)) ||
+      (i===0 && (r.time>Date.now()/1000+60 || r.time<Date.now()/1000-7200))) throw Error('Invalid time');
+  });
+  return rows;
+}
+
+async function directWeather(city,kind) {
+  const {latitude,longitude,timezone}=city;
+  const variables=Object.keys(weatherUnits[kind]).filter(k=>!['time','interval'].includes(k));
+  const period=kind==='daily' ? {timezone,forecast_days:10} :
+    {timezone:'UTC',timeformat:'unixtime',...(kind==='hourly' ? {forecast_hours:24} : {forecast_days:0})};
+  const body=await get('https://api.open-meteo.com/v1/forecast',{latitude,longitude,[kind]:variables.join(','),wind_speed_unit:'ms',...period});
+  const rows=weatherRows(body,kind);
+  const missing=rows.flatMap(Object.values).filter(v=>v===null).length;
+  return {timezone,fetched_at:new Date().toISOString(),quality:{warnings:missing ? [missing+' missing fields'] : []},
+    ...(kind==='current' ? {current:rows[0]} : kind==='daily' ? {days:rows} : {hours:rows})};
+}
+
 function freshness(stamp, now) {
   const minutes = Math.max(0, Math.floor((new Date(now) - new Date(stamp)) / 60000));
   return {stale: minutes > 120, label: minutes < 60 ? `${minutes} min ago` : `${nf.format(minutes / 60)} hours ago`};
@@ -92,6 +140,12 @@ async function selectCity(id, label = 'city') {
   text('status', `Loading ${label}…${current ? ` Showing ${current.city.name} until the update completes.` : ''}`);
   try {
     const result = await get('/api/city',{id,hours:$('period').value});
+    if (!result.weather && request===cityRequest) {
+      try {
+        result.weather=await directWeather(result.city,'current');
+        result.weather_error=null;
+      } catch { /* Keep the server's unavailable state and load air independently. */ }
+    }
     if (request !== cityRequest) return;
     if (current?.city.id !== result.city.id) selectedForecastDate = null;
     current = result; render(result);
@@ -291,7 +345,7 @@ function selectForecastDay(day, zone, buttons, selected) {
 let forecastSceneObserver;
 async function loadForecast(data, request) {
   try {
-    const result = await get('/api/forecast',{id:data.city.id});
+    const result = await get('/api/forecast',{id:data.city.id}).catch(()=>directWeather(data.city,'daily'));
     if (request !== cityRequest) return;
     const today = result.days[0];
     text('hero-range',`High ${withUnit(today.temperature_2m_max,'°C')} · Low ${withUnit(today.temperature_2m_min,'°C')} · Precip. chance ${withUnit(today.precipitation_probability_max,'%')}`);
@@ -421,7 +475,7 @@ function scrollOutlook(direction) {
 }
 async function loadOutlook(data,request) {
   try {
-    const result=await get('/api/outlook',{id:data.city.id});
+    const result=await get('/api/outlook',{id:data.city.id}).catch(()=>directWeather(data.city,'hourly'));
     if(request!==cityRequest)return;
     renderOutlook(result.hours,result.timezone,result.fetched_at);
     if(result.quality?.warnings?.length) text('outlook-status',`${$('outlook-status').textContent} · Quality: ${result.quality.warnings.join(' · ')}`);
