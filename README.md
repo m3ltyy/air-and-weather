@@ -1,5 +1,9 @@
 # Air Quality & Weather Dashboard
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-2454C5?style=for-the-badge)](https://air-and-weather.onrender.com/)
+
+The free Render instance may take about a minute to wake up after inactivity. Try searching for Almaty, Kazakhstan, to explore the forecast and nearby PM2.5 measurements.
+
 A city search dashboard that pairs **measured PM2.5** from OpenAQ with **modelled weather and forecasts** from Open-Meteo. It shows where the air measurement came from, how old it is, and how many hours contributed to each daily summary.
 
 The project began with a question about Central Asia. **If a city has a monitoring station, can we assume it has recent air quality data?** A global coverage study showed why the dashboard needs to check both station metadata and measurement availability.
