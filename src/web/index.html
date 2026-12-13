@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air & Weather | City observations</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#today">Skip to weather</a>
+  <aside class="sidebar" aria-label="Site navigation">
+    <a class="brand" href="#today">Air <span>&</span> Weather<small>City observation journal</small></a>
+    <p class="nav-label">Your environment</p>
+    <nav>
+      <a class="nav-item active" href="#today" aria-current="location"><span aria-hidden="true">◷</span> Today</a>
+      <a class="nav-item" href="#air-quality"><span aria-hidden="true">≋</span> Air quality</a>
+      <a class="nav-item" href="#forecast"><span aria-hidden="true">▦</span> 10-day forecast</a>
+      <a class="nav-item" href="#observations"><span aria-hidden="true">▥</span> Observations</a>
+      <a class="nav-item" href="#about"><span aria-hidden="true">ⓘ</span> About the data</a>
+    </nav>
+    <div class="sidebar-bottom"><p>Current weather.<br>Measured air.</p><button id="theme" type="button" aria-pressed="false">Dark theme</button></div>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <div class="search-wrap">
+        <form id="city-search" role="search"><label for="query">Find your city</label><div class="search-field"><input id="query" type="search" placeholder="Search city, region or country…" minlength="2" maxlength="100" required autocomplete="off" aria-describedby="search-help"><button id="search-button" type="submit">Search</button></div></form>
+        <div id="search-panel" hidden><p id="search-status" role="status"></p><ul id="results" aria-label="Matching cities"></ul></div>
+        <p id="search-help" class="sr-only">Enter at least two characters, then choose a city. Add a country to distinguish cities with the same name.</p>
+      </div>
+      <p class="muted small auto-note">Updates automatically<br>Every 5 minutes</p>
+    </header>
+    <main>
+      <div id="status" role="status" aria-live="polite">Loading city observations…</div>
+      <div class="page-heading" id="today"><div><p class="eyebrow">Weather & air, in one place</p><h1 id="city-heading">Your city today</h1><p id="city-meta" class="muted">Choose a city to see current conditions.</p></div><p id="local-time" class="muted"></p></div>
+      <div class="workspace" id="workspace" aria-busy="true">
+        <div class="main-column">
+          <div class="hero-row">
+            <section class="weather-hero" id="weather-hero" aria-labelledby="weather-heading">
+              <div class="weather-scene" aria-hidden="true"><div class="snow-layer snow-far"></div><div class="snow-layer snow-near"></div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="hero-top"><h2 id="weather-heading">Current weather</h2><span id="weather-age">Waiting for data</span></div>
+              <div class="weather-now"><p class="temperature"><span id="temperature">···</span><span id="temperature-unit">°C</span></p><div class="condition"><svg id="weather-icon" viewBox="0 0 100 80" width="100" height="80" aria-hidden="true"></svg><p id="condition">Loading</p></div></div>
+              <p class="feels">Feels like <strong id="feels-like">Not available</strong></p>
+              <p id="hero-range" class="feels"></p>
+              <div class="hero-bottom"><p id="weather-stamp">Current weather model</p><p>Open-Meteo</p></div><p id="weather-error" role="status" hidden></p>
+            </section>
+          </div>
+          <section class="outlook-section" aria-labelledby="outlook-heading">
+            <div class="section-head"><div><h2 id="outlook-heading">Today's Outlook</h2><p id="outlook-status" class="muted small" role="status">Loading hourly forecast…</p></div><div class="outlook-controls"><button id="hours-back" type="button" aria-label="Previous forecast hours" disabled>‹</button><button id="hours-next" type="button" aria-label="Next forecast hours" disabled>›</button></div></div>
+            <div id="outlook-scroll" class="outlook-scroll" tabindex="0" role="region" aria-label="Hourly weather forecast. Scroll to view the next 24 hours."><div id="outlook-track" class="outlook-track"><p class="muted">Loading hourly forecast…</p></div></div>
+          </section>
+          <section id="forecast" class="forecast-section" aria-labelledby="forecast-heading">
+            <div class="section-head"><div><h2 id="forecast-heading">10-day forecast</h2><p class="muted small">Today and the next nine days. Select a day for details.</p></div></div>
+            <p id="forecast-status" class="muted small" role="status">Loading forecast…</p>
+            <div id="forecast-days" class="forecast-list" role="group" aria-label="Choose a forecast day"></div>
+            <section id="forecast-detail" class="forecast-detail" hidden aria-labelledby="forecast-day-heading"><h3 id="forecast-day-heading">Selected day</h3><p id="forecast-day-note" class="muted small"></p><dl id="forecast-metrics"></dl></section>
+          </section>
+          <section class="conditions-section" aria-labelledby="conditions-heading">
+            <h2 id="conditions-heading">Today's conditions</h2><p id="sun-zone" class="muted small">Current model values, with forecast UV and solar times.</p>
+            <div class="conditions-grid">
+              <section class="metric-card"><h3>Temperature</h3><div class="metric-range"><strong id="metric-low">Not available</strong><strong id="metric-high">Not available</strong></div><div id="temperature-bars" class="temperature-bars" aria-hidden="true"></div><p class="metric-note">Next 24 hours · forecast low / high</p></section>
+              <section class="metric-card"><h3>Feels like</h3><div class="feels-disc"><strong id="feels-metric">Not available</strong></div><p class="metric-note">Apparent temperature</p></section>
+              <section class="metric-card"><h3>Wind</h3><svg class="compass" viewBox="0 0 180 105" aria-hidden="true"><text x="90" y="14" text-anchor="middle">N</text><circle cx="90" cy="62" r="34"/><g id="wind-needle"><path d="M90 88 L90 36 M84 44 L90 36 L96 44"/><circle cx="90" cy="62" r="3"/></g></svg><strong id="wind">Not available</strong><p id="wind-direction" class="metric-note"></p></section>
+              <section class="metric-card"><h3>Humidity</h3><div class="gauge"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="gauge-track" d="M20 95 A80 80 0 0 1 180 95"/><path id="humidity-arc" class="gauge-fill" pathLength="100" d="M20 95 A80 80 0 0 1 180 95"/></svg><strong id="humidity">Not available</strong></div><p class="metric-note">Relative humidity · 0–100%</p></section>
+              <section class="metric-card"><h3>UV index</h3><div class="uv-rays" aria-hidden="true"></div><strong id="uv" class="metric-large">Loading…</strong><p class="metric-note">Today's forecast maximum</p></section>
+              <section class="metric-card air-card" id="air-quality" aria-labelledby="air-heading">
+            <div class="section-kicker"><h2 id="air-heading">Air quality</h2><span>PM2.5</span></div>
+            <p class="air-number"><span id="pm">···</span><span id="pm-unit">µg/m³</span></p>
+            <p id="air-age" class="air-status">Checking nearby sensors</p><p id="air-source" class="muted small">Measured particles near the city centre.</p><p class="air-footnote">Particle concentration, not an AQI score.</p>
+              </section>
+              <section class="metric-card"><h3 id="rain-label">Precipitation</h3><svg class="metric-weather" viewBox="0 0 100 80" aria-hidden="true"><path d="M50 10 C45 25 29 41 29 52 A21 21 0 0 0 71 52 C71 41 55 25 50 10 Z"/></svg><strong id="rain">Not available</strong><p class="metric-note">Current model interval</p></section>
+              <section class="metric-card"><h3>Surface pressure</h3><div class="pressure-ring" aria-hidden="true"></div><strong id="pressure">Not available</strong><p class="metric-note">At the city's elevation</p></section>
+              <section class="metric-card"><h3>Cloud cover</h3><svg class="metric-weather" viewBox="0 0 100 80" aria-hidden="true"><path d="M25 55 C7 55 7 32 24 30 C26 8 61 5 67 29 C91 23 99 55 77 55 Z"/></svg><strong id="cloud-cover">Not available</strong><p class="metric-note">Fraction of sky covered</p></section>
+              <section class="metric-card solar-card"><h3>Sunrise · Sunset</h3><div class="metric-range"><div><span>Sunrise</span><strong id="sunrise">Loading…</strong></div><div><span>Sunset</span><strong id="sunset">Loading…</strong></div></div><svg viewBox="0 0 300 65" aria-hidden="true"><path class="solar-ground" d="M5 58 H295"/><path class="solar-path" d="M15 55 Q150 -30 285 55"/><circle cx="15" cy="55" r="5"/><circle cx="285" cy="55" r="9"/></svg><p class="metric-note">Daylight <strong id="daylight">Loading…</strong> · Local city time</p></section>
+            </div>
+          </section>
+          <section class="history" id="observations" aria-labelledby="history-heading">
+            <div class="section-head"><div><h2 id="history-heading">Air quality · last 24 hours</h2><p id="history-source" class="muted small">Hourly PM2.5 from the selected nearby sensor.</p></div></div>
+            <input type="hidden" id="period" value="24">
+            <p id="air24-status" class="muted small" role="status"></p>
+            <div id="air-summary" class="air-summary" hidden><div><span>Mean of available hours</span><strong id="air-mean"></strong></div><div><span>Lowest hourly mean</span><strong id="air-min"></strong></div><div><span>Highest hourly mean</span><strong id="air-max"></strong></div><div><span>Available hours</span><strong id="air-hours"></strong></div></div>
+            <div class="chart-panel"><div id="chart" role="img" aria-label="Air observations are loading">Loading observations…</div><p id="chart-note" class="muted small">Individual observations. Gaps are not filled.</p></div>
+            <details><summary>View measurement table</summary><div class="table-wrap"><table><caption id="air-caption">PM2.5 measurements, UTC</caption><thead><tr><th scope="col" id="air-time-label">Measured at</th><th scope="col">PM2.5 (µg/m³)</th><th scope="col">Quality check</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+          </section>
+        </div>
+        <aside class="right-rail" aria-label="Location and data context">
+          <section class="location-card"><p class="eyebrow">The place behind the numbers</p><h2 id="location-name">City location</h2><p id="location-region" class="muted small"></p><dl class="location-details"><div><dt>Latitude</dt><dd id="latitude">Not available</dd></div><div><dt>Longitude</dt><dd id="longitude">Not available</dd></div><div><dt>Timezone</dt><dd id="timezone">Not available</dd></div></dl><p class="small muted">Weather is modelled at these coordinates. Air sensors may be elsewhere nearby.</p></section>
+          <section class="nearby-section"><h2>Nearby air sensors</h2><p class="muted small">Within 25 km of the city centre</p><ul id="nearby"><li>Loading coverage…</li></ul><p id="nearby-note" class="muted small"></p></section>
+          <section class="explore"><h2>Explore a city</h2><div><button type="button" data-city="Almaty" data-country="KZ">Almaty</button><button type="button" data-city="Astana" data-country="KZ">Astana</button><button type="button" data-city="Bishkek" data-country="KG">Bishkek</button></div></section>
+        </aside>
+      </div>
+      <section id="about" class="about"><h2>Understand the data</h2><div class="about-grid"><div><h3>Weather & forecasts</h3><p>Open-Meteo models the weather at the city coordinates. Current weather and forecasts are cached for up to five minutes. Forecasts and daily UV maxima are predictions, kept separate from measured air data.</p></div><div><h3>Measured air quality</h3><p>The nearest catalogued PM2.5 sensor is selected within 25 km and the same country. Recent availability is checked with OpenAQ. Hourly means are cached for up to ten minutes. This is not a city-wide average or an AQI score.</p></div><div><h3>Know the gaps</h3><p>The 24-hour window contains completed UTC hours. Source-flagged, negative, partial and missing values are excluded from summaries. Suspected spikes and constant readings carry warnings and remain visible. Gaps are not filled. Failed updates are labelled as cached.</p></div></div><p id="coverage" class="coverage"></p></section>
+    </main>
+    <footer><span>Air & Weather · City observation journal</span><div><a href="https://openaq.org/">OpenAQ</a><a href="https://open-meteo.com/">Open-Meteo</a><a href="https://www.geonames.org/">GeoNames</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+  </div>
+</body>
+</html>

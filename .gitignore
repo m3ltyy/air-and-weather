@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+docs/discovery-global/locations-*.json
+docs/discovery-global/pm25-latest-*.json
+docs/discovery/*.hours.json
+docs/discovery/*.locations.json

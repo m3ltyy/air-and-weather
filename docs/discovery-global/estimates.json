@@ -1,0 +1,82 @@
+{
+  "countries_in_catalog": 158,
+  "countries_with_fresh_pm25": 128,
+  "pm25_sensors_in_catalog": 21741,
+  "latest_requests_per_full_cycle": 23,
+  "latest_cycle_observed_network_seconds": 26.016196,
+  "latest_cycle_seconds_with_pauses": 70.01619600000001,
+  "catalog_payload_MB": 32.965194,
+  "latest_payload_MB": 4.355739,
+  "latest_raw_GB_30days_hourly_snapshots": 3.13613208,
+  "sample_hourly_records": 238,
+  "sample_compact_raw_bytes_per_hour": 776.4495798319327,
+  "global_raw_GB_30days_48h_overlap_hourly": 267.5091177680672,
+  "scenarios": [
+    {
+      "sensors": 9969,
+      "days": 30,
+      "rows": 7177680,
+      "backfill_requests_30day_chunks": 9969,
+      "cycle_requests_48h_overlap": 9969,
+      "cycle_quota_hours": 4.9845,
+      "cycle_planned_hours_1800rph": 5.538333333333333,
+      "structured_GB_600bytes": 4.306608,
+      "structured_GB_1200bytes": 8.613216
+    },
+    {
+      "sensors": 9969,
+      "days": 90,
+      "rows": 21533040,
+      "backfill_requests_30day_chunks": 29907,
+      "cycle_requests_48h_overlap": 9969,
+      "cycle_quota_hours": 4.9845,
+      "cycle_planned_hours_1800rph": 5.538333333333333,
+      "structured_GB_600bytes": 12.919824,
+      "structured_GB_1200bytes": 25.839648
+    },
+    {
+      "sensors": 9969,
+      "days": 365,
+      "rows": 87328440,
+      "backfill_requests_30day_chunks": 129597,
+      "cycle_requests_48h_overlap": 9969,
+      "cycle_quota_hours": 4.9845,
+      "cycle_planned_hours_1800rph": 5.538333333333333,
+      "structured_GB_600bytes": 52.397064,
+      "structured_GB_1200bytes": 104.794128
+    },
+    {
+      "sensors": 1000,
+      "days": 30,
+      "rows": 720000,
+      "backfill_requests_30day_chunks": 1000,
+      "cycle_requests_48h_overlap": 1000,
+      "cycle_quota_hours": 0.5,
+      "cycle_planned_hours_1800rph": 0.5555555555555556,
+      "structured_GB_600bytes": 0.432,
+      "structured_GB_1200bytes": 0.864
+    },
+    {
+      "sensors": 1000,
+      "days": 90,
+      "rows": 2160000,
+      "backfill_requests_30day_chunks": 3000,
+      "cycle_requests_48h_overlap": 1000,
+      "cycle_quota_hours": 0.5,
+      "cycle_planned_hours_1800rph": 0.5555555555555556,
+      "structured_GB_600bytes": 1.296,
+      "structured_GB_1200bytes": 2.592
+    },
+    {
+      "sensors": 1000,
+      "days": 365,
+      "rows": 8760000,
+      "backfill_requests_30day_chunks": 13000,
+      "cycle_requests_48h_overlap": 1000,
+      "cycle_quota_hours": 0.5,
+      "cycle_planned_hours_1800rph": 0.5555555555555556,
+      "structured_GB_600bytes": 5.256,
+      "structured_GB_1200bytes": 10.512
+    }
+  ]
+}

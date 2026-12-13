@@ -1,0 +1,56 @@
+{
+  "air": [
+    {
+      "country": "KZ",
+      "location_id": 6175511,
+      "name": "Irgeli, orta mektep",
+      "sensor_id": 14970130,
+      "request": "https://api.openaq.org/v3/sensors/14970130/hours?datetime_from=2026-12-07T10:00:00Z&datetime_to=2026-12-09T10:00:00Z&limit=100&page=1",
+      "rows": 48,
+      "nonnull_values": 48,
+      "fetched_at": "2026-12-09T11:09:41.4472527+00:00"
+    },
+    {
+      "country": "UZ",
+      "location_id": 6247413,
+      "name": "Oqtosh",
+      "sensor_id": 15500524,
+      "request": "https://api.openaq.org/v3/sensors/15500524/hours?datetime_from=2026-12-07T10:00:00Z&datetime_to=2026-12-09T10:00:00Z&limit=100&page=1",
+      "rows": 46,
+      "nonnull_values": 46,
+      "fetched_at": "2026-12-09T11:09:44.1789786+00:00"
+    },
+    {
+      "country": "KG",
+      "location_id": 6446006,
+      "name": "River Run",
+      "sensor_id": 16933908,
+      "request": "https://api.openaq.org/v3/sensors/16933908/hours?datetime_from=2026-12-07T10:00:00Z&datetime_to=2026-12-09T10:00:00Z&limit=100&page=1",
+      "rows": 48,
+      "nonnull_values": 48,
+      "fetched_at": "2026-12-09T11:09:46.6823999+00:00"
+    },
+    {
+      "country": "TJ",
+      "location_id": 6552333,
+      "name": "Tajik Technical University named after by M.S.Osimi",
+      "sensor_id": 17770915,
+      "request": "https://api.openaq.org/v3/sensors/17770915/hours?datetime_from=2026-12-07T10:00:00Z&datetime_to=2026-12-09T10:00:00Z&limit=100&page=1",
+      "rows": 48,
+      "nonnull_values": 48,
+      "fetched_at": "2026-12-09T11:09:49.1841339+00:00"
+    },
+    {
+      "country": "TM",
+      "location_id": 8170,
+      "name": "US Diplomatic Post: Ashgabat",
+      "sensor_id": 23772,
+      "request": "https://api.openaq.org/v3/sensors/23772/hours?datetime_from=2025-03-02T12:00:00Z&datetime_to=2025-03-04T12:00:00Z&limit=100&page=1",
+      "rows": 48,
+      "nonnull_values": 48,
+      "fetched_at": "2026-12-09T11:09:51.6582925+00:00"
+    }
+  ],
+  "weather_request": "https://archive-api.open-meteo.com/v1/archive?latitude=43.25&longitude=76.93&start_date=2026-11-01&end_date=2026-11-02&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover&timezone=UTC&wind_speed_unit=ms&models=era5",
+  "weather_hours": 48
+}

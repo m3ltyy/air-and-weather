@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!requirements.lock
+!src/**
+!sql/**
+!tests/**
+!Dockerfile
+**/__pycache__/

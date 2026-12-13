@@ -1,0 +1,161 @@
+{
+  "fetched_at": "2026-12-09T11:08:26.4268833+00:00",
+  "requests": 7,
+  "countries": [
+    {
+      "country": "KZ",
+      "locations": 220,
+      "reference_locations": 2,
+      "non_reference_locations": 218,
+      "fresh_locations_48h": 158,
+      "sensors_by_parameter": [
+        {
+          "parameter": "pm1",
+          "sensors": 180
+        },
+        {
+          "parameter": "pm10",
+          "sensors": 2
+        },
+        {
+          "parameter": "pm25",
+          "sensors": 220
+        },
+        {
+          "parameter": "relativehumidity",
+          "sensors": 180
+        },
+        {
+          "parameter": "temperature",
+          "sensors": 180
+        },
+        {
+          "parameter": "um003",
+          "sensors": 180
+        }
+      ],
+      "first_measurement": "2018-07-27T17:00:00Z",
+      "last_measurement": "2026-12-09T10:00:00Z"
+    },
+    {
+      "country": "UZ",
+      "locations": 5,
+      "reference_locations": 1,
+      "non_reference_locations": 4,
+      "fresh_locations_48h": 2,
+      "sensors_by_parameter": [
+        {
+          "parameter": "o3",
+          "sensors": 1
+        },
+        {
+          "parameter": "pm1",
+          "sensors": 4
+        },
+        {
+          "parameter": "pm25",
+          "sensors": 5
+        },
+        {
+          "parameter": "relativehumidity",
+          "sensors": 4
+        },
+        {
+          "parameter": "temperature",
+          "sensors": 4
+        },
+        {
+          "parameter": "um003",
+          "sensors": 4
+        }
+      ],
+      "first_measurement": "2018-11-27T22:00:00Z",
+      "last_measurement": "2026-12-09T10:00:00Z"
+    },
+    {
+      "country": "KG",
+      "locations": 97,
+      "reference_locations": 2,
+      "non_reference_locations": 95,
+      "fresh_locations_48h": 1,
+      "sensors_by_parameter": [
+        {
+          "parameter": "pm1",
+          "sensors": 4
+        },
+        {
+          "parameter": "pm10",
+          "sensors": 3
+        },
+        {
+          "parameter": "pm25",
+          "sensors": 97
+        },
+        {
+          "parameter": "relativehumidity",
+          "sensors": 2
+        },
+        {
+          "parameter": "temperature",
+          "sensors": 4
+        },
+        {
+          "parameter": "um003",
+          "sensors": 2
+        }
+      ],
+      "first_measurement": "2019-03-08T20:00:00Z",
+      "last_measurement": "2026-12-09T10:00:00Z"
+    },
+    {
+      "country": "TJ",
+      "locations": 11,
+      "reference_locations": 2,
+      "non_reference_locations": 9,
+      "fresh_locations_48h": 5,
+      "sensors_by_parameter": [
+        {
+          "parameter": "pm1",
+          "sensors": 8
+        },
+        {
+          "parameter": "pm10",
+          "sensors": 4
+        },
+        {
+          "parameter": "pm25",
+          "sensors": 11
+        },
+        {
+          "parameter": "relativehumidity",
+          "sensors": 5
+        },
+        {
+          "parameter": "temperature",
+          "sensors": 9
+        },
+        {
+          "parameter": "um003",
+          "sensors": 5
+        }
+      ],
+      "first_measurement": "2019-10-20T23:00:00Z",
+      "last_measurement": "2026-12-09T10:00:00Z"
+    },
+    {
+      "country": "TM",
+      "locations": 1,
+      "reference_locations": 1,
+      "non_reference_locations": 0,
+      "fresh_locations_48h": 0,
+      "sensors_by_parameter": [
+        {
+          "parameter": "pm25",
+          "sensors": 1
+        }
+      ],
+      "first_measurement": "2019-10-20T22:00:00Z",
+      "last_measurement": "2025-03-04T12:00:00Z"
+    }
+  ]
+}

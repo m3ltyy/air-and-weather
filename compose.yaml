@@ -1,0 +1,45 @@
+name: air-quality
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: air_quality
+      POSTGRES_USER: air
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U air -d air_quality"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    profiles: [tools]
+    environment:
+      PGHOST: db
+      PGDATABASE: air_quality
+      PGUSER: air
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      OPENAQ_API_KEY: ${OPENAQ_API_KEY:?Set OPENAQ_API_KEY in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: [python, -m, src.ingest, status]
+  web:
+    build: .
+    environment:
+      PGHOST: db
+      PGDATABASE: air_quality
+      PGUSER: air
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      OPENAQ_API_KEY: ${OPENAQ_API_KEY:?Set OPENAQ_API_KEY in .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: [python, -m, src.dashboard]
+volumes:
+  postgres_data:
