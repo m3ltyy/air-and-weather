@@ -106,54 +106,6 @@ With 23 valid hours and one missing hour, the mean uses **23 values**. A measure
 | pytest and Node.js | Exercise database transactions, API contracts, incremental updates, simulated outages and frontend behaviour. | [Test suite](tests) |
 | PowerShell | Profiles source coverage and compares catalogue entries with recent sensor readings. | [Discovery scripts](scripts) |
 
-## Deploy your own instance on Render
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/m3ltyy/air-and-weather)
-
-The [Blueprint](render.yaml) creates a Docker web service and a private PostgreSQL 16 database in Frankfurt. Supply your own `OPENAQ_API_KEY` in Render. Render provides the internal database URL. The [hosted entry point](src/hosted.py) applies migrations and imports station metadata on first startup. Allow several minutes for the catalogue to load before checking `/healthz`.
-
-Waitress serves the dashboard on Render's assigned port. The public API exposes city search, current weather, forecasts and hourly air measurements. Legacy warehouse endpoints are available only in the local version.
-
-Both services request free instances. Under [Render's free plan](https://render.com/docs/free), idle web services sleep after 15 minutes and the database expires after 30 days. Plan for a persistent database before sharing a long-lived demo.
-
-## Run locally
-
-You need Docker Desktop with Linux containers (or Docker Engine with Compose), an internet connection and an [OpenAQ API key](https://explore.openaq.org/). Node.js is optional for the frontend checks.
-
-From the repository root, create your local configuration once. Skip this step if you already have a working `.env`.
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Set `OPENAQ_API_KEY` and a unique `POSTGRES_PASSWORD` in `.env`. Git ignores this file. The Docker build also excludes it.
-
-For a new database, start PostgreSQL, build the application, apply the migrations and import the station catalogue.
-
-```sh
-docker compose up -d --wait db
-docker compose build web
-docker compose run --rm web python -m src.ingest migrate
-docker compose run --rm web python -m src.ingest catalog
-docker compose up -d web
-```
-
-Open [localhost:8080](http://localhost:8080). The catalogue import calls OpenAQ and can take several minutes. If a rate limit interrupts it, wait for the limit to reset and rerun the catalogue command. Completed pages are committed independently and existing catalogue rows are updated by ID.
-
-For later starts, run `docker compose up -d --build web`. Stop the services with `docker compose down` to keep the database volume.
-
-### Inspect the API
-
-These local examples work after setup. Use the sensor ID returned by the city endpoint when testing a different city or catalogue snapshot.
-
-| Request | What to inspect |
-| --- | --- |
-| [City search](http://localhost:8080/api/cities?q=Almaty) | City IDs, country codes and time zones |
-| [Almaty](http://localhost:8080/api/city?id=1526384) | Model time, city coordinates, nearby sensors and distances |
-| [Hourly air example](http://localhost:8080/api/air24?sensor=14969429) | `summary`, `quality`, `stale` and the requested interval in `update` |
-| [Hourly outlook](http://localhost:8080/api/outlook?id=1526384) | 24 consecutive hourly timestamps |
-| [Daily forecast](http://localhost:8080/api/forecast?id=1526384) | 10 local dates, solar times, precipitation and UV |
-
 ## Verification
 
 ```sh
