@@ -100,6 +100,16 @@ With 23 valid hours and one missing hour, the mean uses **23 values**. A measure
 | pytest and Node.js | Exercise database transactions, API contracts, incremental updates, simulated outages and frontend behaviour. | [Test suite](tests) |
 | PowerShell | Profiles source coverage and compares catalogue entries with recent sensor readings. | [Discovery scripts](scripts) |
 
+## Deploy your own instance on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/m3ltyy/air-and-weather)
+
+The [Blueprint](render.yaml) creates a Docker web service and a private PostgreSQL 16 database in Frankfurt. Supply your own `OPENAQ_API_KEY` in Render. Render provides the internal database URL. The [hosted entry point](src/hosted.py) applies migrations and imports station metadata on first startup. Allow several minutes for the catalogue to load before checking `/healthz`.
+
+Waitress serves the dashboard on Render's assigned port. The public API exposes city search, current weather, forecasts and hourly air measurements. Legacy warehouse endpoints are available only in the local version.
+
+Both services request free instances. Under [Render's free plan](https://render.com/docs/free), idle web services sleep after 15 minutes and the database expires after 30 days. Plan for a persistent database before sharing a long-lived demo.
+
 ## Run locally
 
 You need Docker Desktop with Linux containers (or Docker Engine with Compose), an internet connection and an [OpenAQ API key](https://explore.openaq.org/). Node.js is optional for the frontend checks.
@@ -149,7 +159,7 @@ The verified build passed **82 Python tests** and the JavaScript checks. Postgre
 
 ## Scope and trade-offs
 
-This is a local data engineering project. The manual catalogue import persists metadata, source catalogue payloads and operational records. The web application reads the catalogue and keeps its rolling observations in memory. This limits storage use and makes the application dependent on upstream availability after a restart. It cannot reconstruct a long-term time series.
+The catalogue import persists metadata, source catalogue payloads and operational records. The web application reads the catalogue and keeps its rolling observations in memory. This limits storage use and makes the application dependent on upstream availability after a restart. It cannot reconstruct a long-term time series.
 
 An earlier warehouse prototype remains in the repository for review. Its [SQL schema](sql/migrations/001_initial.sql), [manual measurement loader](src/ingest.py) and [reconciliation code](src/reconcile.py) demonstrate content hashing, staging, duplicate handling and rejected-record recovery. The commands `src.ingest latest` and `src.weather load` persist observations and are excluded from the dashboard setup. No scheduled collector or trained prediction model runs in this project.
 
